@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mon tableau de bord (maquette) · Popcorn Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!--
+        MAQUETTE - Tableau de bord du critique (pour le membre 3 -> critique/tableau-de-bord.php)
+        Adresse : http://localhost/popcorn-review/maquettes/tableau-de-bord.html
+    -->
+
+    <header class="entete">
+        <a class="logo" href="accueil.html">
+            <img src="../assets/img/logo.png" alt="Logo Popcorn Review" width="40" height="40">
+            Popcorn Review
+        </a>
+
+        <nav class="menu">
+            <a href="accueil.html">Critiques</a>
+            <a href="film.html">Films</a>
+            <a href="tableau-de-bord.html" class="actif">Mon tableau de bord</a>
+            <span class="texte-doux">Ines</span>
+            <form method="post" action="#">
+                <button type="submit" class="btn btn-petit">Se déconnecter</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="conteneur">
+        <div class="titre-ligne">
+            <div>
+                <p class="petit-titre">Tableau de bord</p>
+                <h1>Bonjour Ines</h1>
+            </div>
+            <a href="ecrire-critique.html" class="btn btn-principal">+ Nouvelle critique</a>
+        </div>
+
+        <section class="stats section">
+            <div class="card stat">
+                <span class="note-moyenne">6</span>
+                <span class="texte-doux">Critiques publiées</span>
+            </div>
+            <div class="card stat">
+                <span class="note-moyenne">4,5</span>
+                <span class="texte-doux">Note moyenne donnée</span>
+            </div>
+            <div class="card stat">
+                <span class="note-moyenne">7</span>
+                <span class="texte-doux">Likes reçus</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Mes critiques</h2>
+
+            <div class="tableau-conteneur">
+                <table class="tableau">
+                    <thead>
+                        <tr>
+                            <th scope="col">Titre</th>
+                            <th scope="col">Film</th>
+                            <th scope="col">Note</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Likes</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Un puzzle culte</th>
+                            <td>Pulp Fiction</td>
+                            <td class="etoiles">★★★★★</td>
+                            <td class="texte-doux">02/11/2026</td>
+                            <td>2</td>
+                            <td>
+                                <div class="actions">
+                                    <a href="ecrire-critique.html" class="btn btn-petit">Modifier</a>
+                                    <form method="post" action="#">
+                                        <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">La maison des secrets</th>
+                            <td>Parasite</td>
+                            <td class="etoiles">★★★★★</td>
+                            <td class="texte-doux">10/11/2026</td>
+                            <td>1</td>
+                            <td>
+                                <div class="actions">
+                                    <a href="ecrire-critique.html" class="btn btn-petit">Modifier</a>
+                                    <form method="post" action="#">
+                                        <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Le naufrage le plus émouvant</th>
+                            <td>Titanic</td>
+                            <td class="etoiles">★★★★☆</td>
+                            <td class="texte-doux">15/11/2026</td>
+                            <td>0</td>
+                            <td>
+                                <div class="actions">
+                                    <a href="ecrire-critique.html" class="btn btn-petit">Modifier</a>
+                                    <form method="post" action="#">
+                                        <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Effrayant mais confus</th>
+                            <td>Backrooms</td>
+                            <td class="etoiles">★★★☆☆</td>
+                            <td class="texte-doux">22/11/2026</td>
+                            <td>0</td>
+                            <td>
+                                <div class="actions">
+                                    <a href="ecrire-critique.html" class="btn btn-petit">Modifier</a>
+                                    <form method="post" action="#">
+                                        <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Un duo inoubliable</th>
+                            <td>Léon</td>
+                            <td class="etoiles">★★★★★</td>
+                            <td class="texte-doux">28/11/2026</td>
+                            <td>1</td>
+                            <td>
+                                <div class="actions">
+                                    <a href="ecrire-critique.html" class="btn btn-petit">Modifier</a>
+                                    <form method="post" action="#">
+                                        <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Révolutionnaire</th>
+                            <td>Matrix</td>
+                            <td class="etoiles">★★★★★</td>
+                            <td class="texte-doux">07/12/2026</td>
+                            <td>3</td>
+                            <td>
+                                <div class="actions">
+                                    <a href="ecrire-critique.html" class="btn btn-petit">Modifier</a>
+                                    <form method="post" action="#">
+                                        <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <span>© 2026 · Popcorn Review · Projet Web BTC1 – IPSSI</span>
+        <span>Affiches : TMDB, usage scolaire</span>
+    </footer>
+</body>
+</html>
