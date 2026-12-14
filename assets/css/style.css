@@ -1,28 +1,30 @@
 /* Popcorn Review - style.css
-   Écrit en MOBILE FIRST. 
-   les media queries (min-width) ajoutent la mise en page des grands écrans. */
+   Écrit en MOBILE FIRST,  */
 
 :root {
-    --fond: #FFF7F0;          
-    --carte: #FFFFFF;         
-    --bordure: #F3DCD3;       
-    --bordure-forte: #E8C3B8; 
-    --texte: #4A3B47;         
-    --texte-doux: #7A6474;    
-    --rose: #FFB3C7;          
-    --rose-survol: #FF9DB7;   
-    --rose-fonce: #C2386A;    
+    --fond: #FFF7F0;          /* fond de page (crème pêche) */
+    --carte: #FFFFFF;         /* fond des cartes */
+    --bordure: #F3DCD3;       /* bordures et ombre des cartes */
+    --bordure-forte: #E8C3B8; /* contour des boutons secondaires */
+    --texte: #4A3B47;         /* texte principal (prune) */
+    --texte-doux: #7A6474;    /* texte secondaire */
+    --rose: #FFB3C7;          /* fond des boutons principaux */
+    --rose-survol: #FF9DB7;   /* survol des boutons */
+    --rose-fonce: #C2386A;    /* liens, étoiles, petits titres */
     --rose-fonce-survol: #9E2753;
-    --rouge: #F05A7E;         
-    --rouge-texte: #B4234A;  
+    --rouge: #F05A7E;         /* cœur des likes, suppression */
+    --rouge-texte: #B4234A;   /* texte des boutons de suppression */
 
     --police-titre: "Fredoka", system-ui, sans-serif;
     --police-texte: "Nunito", system-ui, "Segoe UI", Arial, sans-serif;
 
     --arrondi: 1.75rem;
-    --ombre: 0 0.375rem 0 var(--bordure); 
+    --ombre: 0 0.375rem 0 var(--bordure); /* petite ombre « autocollant » */
 }
 
+/* ---------------------------------------------------------------------
+   2. Base
+   --------------------------------------------------------------------- */
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -60,6 +62,7 @@ img {
     max-width: 100%;
 }
 
+/* Conteneur centré pour le contenu des pages */
 .conteneur {
     max-width: 74rem;
     margin: 0 auto;
@@ -83,6 +86,49 @@ img {
     margin-bottom: 1.5rem;
 }
 
+/* Lien « ← Retour » en haut d'une page */
+.lien-retour {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+/* Petit titre en capitales au-dessus d'un grand titre */
+.petit-titre {
+    margin: 0;
+    color: var(--rose-fonce);
+    font-weight: 800;
+    font-size: 0.8125rem;
+    letter-spacing: 0.125rem;
+    text-transform: uppercase;
+}
+
+/* Titre de page avec un bouton à droite */
+.titre-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.titre-ligne h1 {
+    margin: 0;
+}
+
+/* Texte caché à l'écran, mais lu par les lecteurs d'écran */
+.cache {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------
+   3. En-tête et pied de page
+   --------------------------------------------------------------------- */
 .entete {
     display: flex;
     flex-wrap: wrap;
@@ -115,6 +161,17 @@ img {
     color: var(--texte);
 }
 
+/* Entrée du menu de la page ouverte ($pageActive) */
+.menu a.actif {
+    color: var(--rose-fonce);
+    font-weight: 800;
+}
+
+/* Formulaire de déconnexion dans le menu */
+.menu form {
+    margin: 0;
+}
+
 .pied {
     border-top: 2px solid var(--bordure);
     padding: 1.5rem 1.25rem;
@@ -126,6 +183,9 @@ img {
     gap: 0.75rem;
 }
 
+/* ---------------------------------------------------------------------
+   4. Boutons
+   --------------------------------------------------------------------- */
 .btn {
     display: inline-block;
     padding: 0.875rem 1.5rem;
@@ -142,6 +202,7 @@ img {
     color: var(--texte);
 }
 
+/* Bouton principal (rose) */
 .btn-principal {
     background-color: var(--rose);
     border-color: var(--rose);
@@ -155,12 +216,13 @@ img {
     color: var(--texte);
 }
 
-/* Bouton de suppresion */
+/* Bouton de suppression */
 .btn-danger {
     border-color: var(--rouge);
     color: var(--rouge-texte);
 }
 
+/* Petit bouton (dans les tableaux) */
 .btn-petit {
     padding: 0.5rem 0.875rem;
     font-size: 0.875rem;
@@ -187,6 +249,11 @@ img {
     gap: 0.625rem;
 }
 
+/* Une carte qui est un lien garde la couleur du texte */
+a.card {
+    color: var(--texte);
+}
+
 /* Bas d'une carte / bouton j'aime à gauche, lien à droite */
 .card-bas {
     display: flex;
@@ -202,7 +269,7 @@ img {
     gap: 1.25rem;
 }
 
-/* Grille de films (colonnes sur téléphone) */
+/* Grille de films (2 colonnes sur téléphone) */
 .grille-films {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -221,6 +288,128 @@ img {
     aspect-ratio: 2 / 3;
     object-fit: cover;
     border-radius: 1.375rem;
+}
+
+/* Page d'un film / affiche au-dessus des infos sur téléphone */
+.film-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.affiche-grande {
+    max-width: 18rem;
+}
+
+.film-infos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.film-infos h1,
+.film-infos p {
+    margin: 0;
+}
+
+.genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Bloc de la note moyenne / note à gauche, étoiles à droite */
+.note-bloc {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+}
+
+.note-bloc p {
+    margin: 0;
+}
+
+/* Page d'une critique / le texte, puis le film à côté */
+.critique-page {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.critique-texte {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.critique-texte h1 {
+    margin: 0;
+}
+
+.critique-texte > p {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.8;
+}
+
+.auteur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--rose);
+    color: var(--texte);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.critique-cote {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.critique-cote h2 {
+    margin: 0.5rem 0 0;
+}
+
+/* Petite carte d'un film (affiche à gauche) */
+.film-mini {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+}
+
+.film-mini .affiche {
+    width: 5.5rem;
+    flex-shrink: 0;
+}
+
+.film-mini p {
+    margin: 0;
+}
+
+/* Chiffres du tableau de bord / les uns sous les autres sur téléphone */
+.stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.stat {
+    gap: 0.25rem;
 }
 
 .etoiles {
@@ -287,6 +476,25 @@ img {
     outline-offset: 1px;
 }
 
+/* Carte qui contient un formulaire, centrée */
+.formulaire {
+    max-width: 30rem;
+    margin: 0 auto;
+}
+
+.formulaire-large {
+    max-width: 48rem;
+}
+
+/* Boutons en bas d'un formulaire */
+.boutons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* Messages d'erreur et de succès */
 .message {
     padding: 0.875rem 1.125rem;
     border-radius: 1.125rem;
@@ -303,8 +511,8 @@ img {
     color: #1F6B4A;
 }
 
-/* Tableaux (tableau de bord et admin) */
-/* Le conteneur fait défiler le tableau sur téléphone (pas toute la page) */
+/* Tableaux (tableau de bord et admin)
+/* Le conteneur fait défiler le tableau sur téléphone, pas toute la page */
 .tableau-conteneur {
     overflow-x: auto;
 }
@@ -342,7 +550,60 @@ img {
     border-bottom: none;
 }
 
-/* Écrans moyens et grands */
+/* Boutons et listes côte à côte, dans une case du tableau */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.tableau select {
+    background-color: var(--fond);
+    border: 2px solid var(--bordure-forte);
+    color: var(--texte);
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+/* Administration / menu, puis contenu */
+.admin {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.admin-menu {
+    padding: 1rem;
+    gap: 0.25rem;
+}
+
+.admin-menu .petit-titre {
+    margin: 0.5rem 1rem;
+}
+
+.admin-menu a {
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    color: var(--texte);
+}
+
+.admin-menu a.actif {
+    background-color: var(--rose);
+    font-weight: 800;
+}
+
+.admin-contenu {
+    min-width: 0;
+}
+
+/* Écrans moyens et grands (à partir de 40em, environ 640 px) */
 @media (min-width: 40em) {
     h1 { font-size: 3rem; }
     h2 { font-size: 1.75rem; }
@@ -366,6 +627,49 @@ img {
     .grille-films {
         grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
         gap: 1.25rem;
+    }
+
+    /* Page d'un film / affiche à gauche, infos à droite */
+    .film-detail {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .affiche-grande {
+        flex: 0 0 18rem;
+    }
+
+    /* Page d'une critique / texte à gauche, film à droite */
+    .critique-page {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .critique-texte {
+        flex: 2;
+    }
+
+    .critique-cote {
+        flex: 1;
+    }
+
+    /* Les 3 chiffres du tableau de bord sur une ligne */
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Administration / menu à gauche, contenu à droite */
+    .admin {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .admin-menu {
+        flex: 0 0 14rem;
+    }
+
+    .admin-contenu {
+        flex: 1;
     }
 
     /* Les critiques se mettent côte à côte */
