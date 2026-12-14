@@ -96,3 +96,30 @@ popcorn-review/
 - `main` : version stable du projet
 - Une branche par fonctionnalité : `feature/front`, `feature/auth`, `feature/critiques`, `feature/admin`
 - Fusion dans `main` par Pull Request
+
+# Popcorn Review – Plateforme de critiques de films
+
+Application web développée dans le cadre du projet Revieweo (BTC 1ère année – IPSSI).
+
+## Fonctionnalités par rôle
+
+- **Utilisateur (rôle 1)** : Consulter les films et les critiques, s'inscrire, se connecter, liker des critiques en AJAX.
+- **Critique (rôle 2)** : Rédiger, modifier et supprimer ses propres critiques, accéder à son tableau de bord.
+- **Administrateur (rôle 3)** : Gérer les utilisateurs (changement de rôle, suppression), gérer les films et leurs genres, modérer et épingler des critiques.
+
+## Installation locale (WAMP)
+
+1. Cloner le dépôt dans `C:/wamp64/www/popcorn-review`.
+2. Démarrer **WAMP** (icône verte) et ouvrir `http://localhost/phpmyadmin`.
+3. Importer `sql/creation.sql` puis `sql/donnees.sql`.
+4. Exécuter `ALTER TABLE critique ADD COLUMN epingle TINYINT(1) NOT NULL DEFAULT 0;` pour activer l'épinglage des critiques.
+5. Ouvrir `http://localhost/popcorn-review/`.
+
+## Comptes de test (Mot de passe : `Popcorn123!`)
+
+| Email | Rôle |
+|---|---|
+| `admin@popcorn.fr` | Administrateur (3) |
+| `ines@popcorn.fr` | Critique (2) |
+| `lucas@popcorn.fr` | Utilisateur (1) |
+
