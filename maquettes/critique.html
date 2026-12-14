@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Une claque totale (maquette) · Popcorn Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!--
+        MAQUETTE - Page d'une critique (pour le membre 3 -> critique.php)
+        Adresse : http://localhost/popcorn-review/maquettes/critique.html
+    -->
+
+    <header class="entete">
+        <a class="logo" href="accueil.html">
+            <img src="../assets/img/logo.png" alt="Logo Popcorn Review" width="40" height="40">
+            Popcorn Review
+        </a>
+
+        <nav class="menu">
+            <a href="accueil.html">Critiques</a>
+            <a href="film.html">Films</a>
+            <a href="connexion.html">Se connecter</a>
+            <a href="inscription.html" class="btn btn-principal btn-petit">S'inscrire</a>
+        </nav>
+    </header>
+
+    <main class="conteneur">
+        <a href="film.html" class="lien-retour">← Parasite</a>
+
+        <div class="critique-page">
+            <article class="critique-texte">
+                <p class="petit-titre">Critique</p>
+                <h1>Une claque totale</h1>
+
+                <div class="auteur">
+                    <span class="avatar">S</span>
+                    <span>Sarah · critique</span>
+                    <span class="texte-doux">8 novembre 2026</span>
+                    <span class="etoiles">★★★★★</span>
+                </div>
+
+                <p>Le film change de ton plusieurs fois sans jamais se perdre. La critique sociale est forte et la mise en scène millimétrée.</p>
+
+                <button type="button" class="btn btn-like actif">♥ J'aime · 3</button>
+            </article>
+
+            <aside class="critique-cote">
+                <a href="film.html" class="card film-mini">
+                    <img src="../assets/img/affiches/parasite.jpg" alt="Affiche de Parasite" class="affiche">
+                    <div>
+                        <strong>Parasite</strong>
+                        <p class="texte-doux">Bong Joon-ho · 2019</p>
+                        <span class="etoiles">★★★★★</span> <span class="texte-doux">5,0</span>
+                    </div>
+                </a>
+
+                <h2>Autre critique du film</h2>
+                <a href="critique.html" class="card">
+                    <strong>La maison des secrets</strong>
+                    <span class="texte-doux">par Ines · ★★★★★</span>
+                </a>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="pied">
+        <span>© 2026 · Popcorn Review · Projet Web BTC1 – IPSSI</span>
+        <span>Affiches : TMDB, usage scolaire</span>
+    </footer>
+</body>
+</html>
