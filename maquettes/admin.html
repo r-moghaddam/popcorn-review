@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administration (maquette) · Popcorn Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!--
+        MAQUETTE - Administration des utilisateurs (pour le membre 4 -> admin/utilisateurs.php)
+        Adresse : http://localhost/popcorn-review/maquettes/admin.html
+    -->
+
+    <header class="entete">
+        <a class="logo" href="accueil.html">
+            <img src="../assets/img/logo.png" alt="Logo Popcorn Review" width="40" height="40">
+            Popcorn Review
+        </a>
+
+        <nav class="menu">
+            <a href="accueil.html">Critiques</a>
+            <a href="film.html">Films</a>
+            <a href="tableau-de-bord.html">Mon tableau de bord</a>
+            <a href="admin.html" class="actif">Administration</a>
+            <span class="texte-doux">Admin</span>
+            <form method="post" action="#">
+                <button type="submit" class="btn btn-petit">Se déconnecter</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="conteneur">
+        <div class="admin">
+            <nav class="admin-menu card">
+                <p class="petit-titre">Administration</p>
+                <a href="#">Films</a>
+                <a href="#">Critiques</a>
+                <a href="admin.html" class="actif">Utilisateurs</a>
+                <a href="#">Genres</a>
+            </nav>
+
+            <section class="admin-contenu">
+                <h1>Utilisateurs</h1>
+
+                <div class="tableau-conteneur">
+                    <table class="tableau">
+                        <thead>
+                            <tr>
+                                <th scope="col">Pseudo</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Rôle</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">Admin</th>
+                            <td class="texte-doux">admin@popcorn.fr</td>
+                            <td>
+                                <form method="post" action="#" class="actions">
+                                    <label for="role-1" class="cache">Rôle de Admin</label>
+                                    <select id="role-1" name="role">
+                                        <option value="1">Utilisateur</option>
+                                        <option value="2">Critique</option>
+                                        <option value="3" selected>Administrateur</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-petit">Enregistrer</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" action="#">
+                                    <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Ines</th>
+                            <td class="texte-doux">ines@popcorn.fr</td>
+                            <td>
+                                <form method="post" action="#" class="actions">
+                                    <label for="role-2" class="cache">Rôle de Ines</label>
+                                    <select id="role-2" name="role">
+                                        <option value="1">Utilisateur</option>
+                                        <option value="2" selected>Critique</option>
+                                        <option value="3">Administrateur</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-petit">Enregistrer</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" action="#">
+                                    <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Hugo</th>
+                            <td class="texte-doux">hugo@popcorn.fr</td>
+                            <td>
+                                <form method="post" action="#" class="actions">
+                                    <label for="role-3" class="cache">Rôle de Hugo</label>
+                                    <select id="role-3" name="role">
+                                        <option value="1">Utilisateur</option>
+                                        <option value="2" selected>Critique</option>
+                                        <option value="3">Administrateur</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-petit">Enregistrer</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" action="#">
+                                    <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Sarah</th>
+                            <td class="texte-doux">sarah@popcorn.fr</td>
+                            <td>
+                                <form method="post" action="#" class="actions">
+                                    <label for="role-4" class="cache">Rôle de Sarah</label>
+                                    <select id="role-4" name="role">
+                                        <option value="1">Utilisateur</option>
+                                        <option value="2" selected>Critique</option>
+                                        <option value="3">Administrateur</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-petit">Enregistrer</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" action="#">
+                                    <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Lucas</th>
+                            <td class="texte-doux">lucas@popcorn.fr</td>
+                            <td>
+                                <form method="post" action="#" class="actions">
+                                    <label for="role-5" class="cache">Rôle de Lucas</label>
+                                    <select id="role-5" name="role">
+                                        <option value="1" selected>Utilisateur</option>
+                                        <option value="2">Critique</option>
+                                        <option value="3">Administrateur</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-petit">Enregistrer</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" action="#">
+                                    <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Emma</th>
+                            <td class="texte-doux">emma@popcorn.fr</td>
+                            <td>
+                                <form method="post" action="#" class="actions">
+                                    <label for="role-6" class="cache">Rôle de Emma</label>
+                                    <select id="role-6" name="role">
+                                        <option value="1" selected>Utilisateur</option>
+                                        <option value="2">Critique</option>
+                                        <option value="3">Administrateur</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-petit">Enregistrer</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" action="#">
+                                    <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Nathan</th>
+                            <td class="texte-doux">nathan@popcorn.fr</td>
+                            <td>
+                                <form method="post" action="#" class="actions">
+                                    <label for="role-7" class="cache">Rôle de Nathan</label>
+                                    <select id="role-7" name="role">
+                                        <option value="1" selected>Utilisateur</option>
+                                        <option value="2">Critique</option>
+                                        <option value="3">Administrateur</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-petit">Enregistrer</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" action="#">
+                                    <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Chloe</th>
+                            <td class="texte-doux">chloe@popcorn.fr</td>
+                            <td>
+                                <form method="post" action="#" class="actions">
+                                    <label for="role-8" class="cache">Rôle de Chloe</label>
+                                    <select id="role-8" name="role">
+                                        <option value="1" selected>Utilisateur</option>
+                                        <option value="2">Critique</option>
+                                        <option value="3">Administrateur</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-petit">Enregistrer</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" action="#">
+                                    <button type="submit" class="btn btn-petit btn-danger">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="pied">
+        <span>© 2026 · Popcorn Review · Projet Web BTC1 – IPSSI</span>
+        <span>Affiches : TMDB, usage scolaire</span>
+    </footer>
+</body>
+</html>
