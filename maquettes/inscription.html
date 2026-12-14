@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscription (maquette) · Popcorn Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!--
+        MAQUETTE - Page d'inscription (pour le membre 2 -> inscription.php)
+        Adresse : http://localhost/popcorn-review/maquettes/inscription.html
+    -->
+
+    <header class="entete">
+        <a class="logo" href="accueil.html">
+            <img src="../assets/img/logo.png" alt="Logo Popcorn Review" width="40" height="40">
+            Popcorn Review
+        </a>
+
+        <nav class="menu">
+            <a href="accueil.html">Critiques</a>
+            <a href="film.html">Films</a>
+            <a href="connexion.html">Se connecter</a>
+            <a href="inscription.html" class="btn btn-principal btn-petit">S'inscrire</a>
+        </nav>
+    </header>
+
+    <main class="conteneur">
+        <section class="formulaire card">
+            <h1>Créer un compte</h1>
+
+            <form method="post" action="#">
+                <div class="form-group">
+                    <label for="pseudo">Pseudo</label>
+                    <input type="text" id="pseudo" name="pseudo" maxlength="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mot_de_passe">Mot de passe</label>
+                    <input type="password" id="mot_de_passe" name="mot_de_passe" minlength="8" required>
+                    <small class="texte-doux">8 caractères minimum</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmation">Confirmer le mot de passe</label>
+                    <input type="password" id="confirmation" name="confirmation" minlength="8" required>
+                </div>
+
+                <button type="submit" class="btn btn-principal">Créer mon compte</button>
+            </form>
+
+            <p class="texte-doux">Les nouveaux comptes ont le rôle utilisateur. Pour devenir critique, contactez l'administrateur.</p>
+            <p class="texte-doux">Déjà un compte ? <a href="connexion.html">Se connecter</a></p>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <span>© 2026 · Popcorn Review · Projet Web BTC1 – IPSSI</span>
+        <span>Affiches : TMDB, usage scolaire</span>
+    </footer>
+</body>
+</html>
