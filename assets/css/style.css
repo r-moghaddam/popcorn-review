@@ -676,3 +676,24 @@ a.card {
 .masque {
     display: none;
 }
+
+/* Effet de survol des affiches - grandit et brille (seulement avec une souris) */
+@media (hover: hover) {
+    .film .affiche {
+        transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+    }
+
+    .film:hover .affiche {
+        transform: scale(1.05);
+        box-shadow: 0 0 1.5rem var(--rose);
+        filter: brightness(1.1);
+    }
+}
+
+/* Moins d'animations si l'utilisateur l'a demandé dans son système */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none;
+        animation: none;
+    }
+}
