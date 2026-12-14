@@ -70,6 +70,19 @@ img {
     color: var(--texte-doux);
 }
 
+/* Espace entre les grandes parties d'une page */
+.section {
+    margin-bottom: 3rem;
+}
+
+/* Rangée de filtres (genres) */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
 .entete {
     display: flex;
     flex-wrap: wrap;
@@ -172,6 +185,14 @@ img {
     display: flex;
     flex-direction: column;
     gap: 0.625rem;
+}
+
+/* Bas d'une carte / bouton j'aime à gauche, lien à droite */
+.card-bas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
 }
 
 /* Grille de cartes de critiques (1 colonne sur téléphone) */

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil (maquette) · Popcorn Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!--
+        MAQUETTE - Page d'accueil (HTML seul, sans PHP)
+        le membre 3 les remplacera par du PHP dans le vrai index.php.
+    -->
+
+    <header class="entete">
+        <a class="logo" href="accueil.html">
+            <img src="../assets/img/logo.png" alt="Logo Popcorn Review" width="40" height="40">
+            Popcorn Review
+        </a>
+
+        <nav class="menu">
+            <a href="accueil.html" class="actif">Critiques</a>
+            <a href="#">Films</a>
+            <a href="#">Se connecter</a>
+            <a href="#" class="btn btn-principal btn-petit">S'inscrire</a>
+        </nav>
+    </header>
+
+    <main class="conteneur">
+        <!-- ========== Présentation ========== -->
+        <section class="section">
+            <h1>Les critiques ciné qui donnent envie d'aller en salle</h1>
+            <p class="texte-doux">Lisez l'avis de nos critiques, likez vos préférées et trouvez votre prochain film.</p>
+            <a href="#films" class="btn btn-principal">Parcourir les films</a>
+        </section>
+
+        <!-- ========== Les films ========== -->
+        <section class="section" id="films">
+            <h2>Les films</h2>
+
+            <!-- Filtres par genre (le JavaScript les fera fonctionner plus tard) -->
+            <div class="filtres">
+                <button type="button" class="chip actif">Tous</button>
+                <button type="button" class="chip">Action</button>
+                <button type="button" class="chip">Animation</button>
+                <button type="button" class="chip">Comédie</button>
+                <button type="button" class="chip">Drame</button>
+                <button type="button" class="chip">Horreur</button>
+                <button type="button" class="chip">Science-fiction</button>
+            </div>
+
+            <div class="grille-films">
+                <a href="film.html" class="film">
+                    <img src="../assets/img/affiches/parasite.jpg" alt="Affiche de Parasite" class="affiche">
+                    <strong>Parasite</strong>
+                    <span class="etoiles">★★★★★ <span class="texte-doux">5,0</span></span>
+                </a>
+                <a href="film.html" class="film">
+                    <img src="../assets/img/affiches/matrix.jpg" alt="Affiche de Matrix" class="affiche">
+                    <strong>Matrix</strong>
+                    <span class="etoiles">★★★★☆ <span class="texte-doux">4,0</span></span>
+                </a>
+                <a href="film.html" class="film">
+                    <img src="../assets/img/affiches/la-la-land.jpg" alt="Affiche de La La Land" class="affiche">
+                    <strong>La La Land</strong>
+                    <span class="etoiles">★★★★★ <span class="texte-doux">5,0</span></span>
+                </a>
+                <a href="film.html" class="film">
+                    <img src="../assets/img/affiches/alien.jpg" alt="Affiche d'Alien" class="affiche">
+                    <strong>Alien</strong>
+                    <span class="etoiles">★★★★★ <span class="texte-doux">5,0</span></span>
+                </a>
+                <a href="film.html" class="film">
+                    <img src="../assets/img/affiches/le-voyage-de-chihiro.jpg" alt="Affiche du Voyage de Chihiro" class="affiche">
+                    <strong>Le Voyage de Chihiro</strong>
+                    <span class="etoiles">★★★★★ <span class="texte-doux">5,0</span></span>
+                </a>
+                <a href="film.html" class="film">
+                    <img src="../assets/img/affiches/backrooms.jpg" alt="Affiche de Backrooms" class="affiche">
+                    <strong>Backrooms</strong>
+                    <span class="etoiles">★★★★☆ <span class="texte-doux">3,5</span></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ========== Dernières critiques ========== -->
+        <section class="section">
+            <h2>Dernières critiques</h2>
+
+            <div class="grille-critiques">
+                <article class="card">
+                    <span class="texte-doux">Intouchables · par Hugo</span>
+                    <h3>Drôle et touchant</h3>
+                    <span class="etoiles">★★★★☆</span>
+                    <p class="texte-doux">Le duo d'acteurs fonctionne à merveille. Un film qui fait du bien, sans tomber dans le mélo.</p>
+                    <div class="card-bas">
+                        <button type="button" class="btn btn-petit btn-like">♡ 1</button>
+                        <a href="critique.html">Lire la critique</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="texte-doux">Matrix · par Sarah</span>
+                    <h3>Un peu daté</h3>
+                    <span class="etoiles">★★★☆☆</span>
+                    <p class="texte-doux">Les idées restent fortes, mais certains effets ont vieilli. À voir quand même pour sa culture.</p>
+                    <div class="card-bas">
+                        <button type="button" class="btn btn-petit btn-like">♡ 0</button>
+                        <a href="critique.html">Lire la critique</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="texte-doux">Matrix · par Ines</span>
+                    <h3>Révolutionnaire</h3>
+                    <span class="etoiles">★★★★★</span>
+                    <p class="texte-doux">Les scènes d'action ont changé le cinéma. Le scénario pose aussi de vraies questions sur la réalité.</p>
+                    <div class="card-bas">
+                        <button type="button" class="btn btn-petit btn-like actif">♥ 3</button>
+                        <a href="critique.html">Lire la critique</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <span>© 2026 · Popcorn Review · Projet Web BTC1 – IPSSI</span>
+        <span>Affiches : TMDB, usage scolaire</span>
+    </footer>
+</body>
+</html>  
