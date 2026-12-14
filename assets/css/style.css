@@ -2,18 +2,18 @@
    Écrit en MOBILE FIRST,  */
 
 :root {
-    --fond: #FFF7F0;          /* fond de page (crème pêche) */
-    --carte: #FFFFFF;         /* fond des cartes */
-    --bordure: #F3DCD3;       /* bordures et ombre des cartes */
-    --bordure-forte: #E8C3B8; /* contour des boutons secondaires */
-    --texte: #4A3B47;         /* texte principal (prune) */
-    --texte-doux: #7A6474;    /* texte secondaire */
-    --rose: #FFB3C7;          /* fond des boutons principaux */
-    --rose-survol: #FF9DB7;   /* survol des boutons */
-    --rose-fonce: #C2386A;    /* liens, étoiles, petits titres */
+    --fond: #FFF7F0;          
+    --carte: #FFFFFF;         
+    --bordure: #F3DCD3;       
+    --bordure-forte: #E8C3B8; 
+    --texte: #4A3B47;         
+    --texte-doux: #7A6474;    
+    --rose: #FFB3C7;          
+    --rose-survol: #FF9DB7;   
+    --rose-fonce: #C2386A;    
     --rose-fonce-survol: #9E2753;
-    --rouge: #F05A7E;         /* cœur des likes, suppression */
-    --rouge-texte: #B4234A;   /* texte des boutons de suppression */
+    --rouge: #F05A7E;         
+    --rouge-texte: #B4234A;   
 
     --police-titre: "Fredoka", system-ui, sans-serif;
     --police-texte: "Nunito", system-ui, "Segoe UI", Arial, sans-serif;
@@ -22,9 +22,6 @@
     --ombre: 0 0.375rem 0 var(--bordure); /* petite ombre « autocollant » */
 }
 
-/* ---------------------------------------------------------------------
-   2. Base
-   --------------------------------------------------------------------- */
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -126,9 +123,6 @@ img {
     white-space: nowrap;
 }
 
-/* ---------------------------------------------------------------------
-   3. En-tête et pied de page
-   --------------------------------------------------------------------- */
 .entete {
     display: flex;
     flex-wrap: wrap;
@@ -183,9 +177,6 @@ img {
     gap: 0.75rem;
 }
 
-/* ---------------------------------------------------------------------
-   4. Boutons
-   --------------------------------------------------------------------- */
 .btn {
     display: inline-block;
     padding: 0.875rem 1.5rem;
@@ -202,7 +193,6 @@ img {
     color: var(--texte);
 }
 
-/* Bouton principal (rose) */
 .btn-principal {
     background-color: var(--rose);
     border-color: var(--rose);
@@ -222,7 +212,6 @@ img {
     color: var(--rouge-texte);
 }
 
-/* Petit bouton (dans les tableaux) */
 .btn-petit {
     padding: 0.5rem 0.875rem;
     font-size: 0.875rem;
@@ -511,8 +500,7 @@ a.card {
     color: #1F6B4A;
 }
 
-/* Tableaux (tableau de bord et admin)
-/* Le conteneur fait défiler le tableau sur téléphone, pas toute la page */
+/* Tableaux (tableau de bord et admin) / Le conteneur fait défiler le tableau sur téléphone, pas toute la page */
 .tableau-conteneur {
     overflow-x: auto;
 }
@@ -676,4 +664,15 @@ a.card {
     .grille-critiques {
         grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
     }
+}
+
+/* Genres d'un film, sous son titre */
+.genres-film {
+    color: var(--texte-doux);
+    font-size: 0.8125rem;
+}
+
+/* Élément caché par le JavaScript (filtres) */
+.masque {
+    display: none;
 }
