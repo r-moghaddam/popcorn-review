@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Parasite (maquette) · Popcorn Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!--
+        MAQUETTE - Page d'un film (HTML seul, sans PHP)
+        le membre 3 les remplacera par du PHP
+        Adresse : http://localhost/popcorn-review/maquettes/film.html
+    -->
+
+    <header class="entete">
+        <a class="logo" href="accueil.html">
+            <img src="../assets/img/logo.png" alt="Logo Popcorn Review" width="40" height="40">
+            Popcorn Review
+        </a>
+
+        <nav class="menu">
+            <a href="accueil.html">Critiques</a>
+            <a href="film.html" class="actif">Films</a>
+            <a href="connexion.html">Se connecter</a>
+            <a href="inscription.html" class="btn btn-principal btn-petit">S'inscrire</a>
+        </nav>
+    </header>
+
+    <main class="conteneur">
+        <a href="accueil.html" class="lien-retour">← Retour aux films</a>
+
+        <section class="film-detail">
+            <img src="../assets/img/affiches/parasite.jpg" alt="Affiche de Parasite" class="affiche affiche-grande">
+
+            <div class="film-infos">
+                <div class="genres">
+                    <span class="chip">Thriller</span>
+                    <span class="chip">Drame</span>
+                    <span class="chip">Comédie</span>
+                </div>
+
+                <h1>Parasite</h1>
+                <p class="texte-doux">Réalisé par Bong Joon-ho · 2019</p>
+
+                <div class="card note-bloc">
+                    <span class="note-moyenne">5,0</span>
+                    <div>
+                        <span class="etoiles">★★★★★</span>
+                        <p class="texte-doux">Note moyenne · 2 critiques</p>
+                    </div>
+                </div>
+
+                <p>Une famille pauvre de Séoul s'infiltre peu à peu au service d'une famille très riche, jusqu'à ce que tout dérape.</p>
+
+                <a href="ecrire-critique.html" class="btn btn-principal">Écrire une critique</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Les critiques de Parasite</h2>
+
+            <div class="grille-critiques">
+                <article class="card">
+                    <span class="texte-doux">par Sarah · 8 novembre 2026</span>
+                    <h3>Une claque totale</h3>
+                    <span class="etoiles">★★★★★</span>
+                    <p class="texte-doux">Le film change de ton plusieurs fois sans jamais se perdre. La critique sociale est forte et la mise en scène millimétrée.</p>
+                    <div class="card-bas">
+                        <button type="button" class="btn btn-petit btn-like actif">♥ 3</button>
+                        <a href="critique.html">Lire la critique</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="texte-doux">par Ines · 10 novembre 2026</span>
+                    <h3>La maison des secrets</h3>
+                    <span class="etoiles">★★★★★</span>
+                    <p class="texte-doux">Tendu, drôle puis glaçant. Le scénario surprend jusqu'à la fin. Une Palme d'or bien méritée.</p>
+                    <div class="card-bas">
+                        <button type="button" class="btn btn-petit btn-like">♡ 1</button>
+                        <a href="critique.html">Lire la critique</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <span>© 2026 · Popcorn Review · Projet Web BTC1 – IPSSI</span>
+        <span>Affiches : TMDB, usage scolaire</span>
+    </footer>
+</body>
+</html>
