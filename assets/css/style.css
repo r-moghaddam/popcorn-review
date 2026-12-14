@@ -1,0 +1,354 @@
+/* Popcorn Review - style.css
+   Écrit en MOBILE FIRST. 
+   les media queries (min-width) ajoutent la mise en page des grands écrans. */
+
+:root {
+    --fond: #FFF7F0;          
+    --carte: #FFFFFF;         
+    --bordure: #F3DCD3;       
+    --bordure-forte: #E8C3B8; 
+    --texte: #4A3B47;         
+    --texte-doux: #7A6474;    
+    --rose: #FFB3C7;          
+    --rose-survol: #FF9DB7;   
+    --rose-fonce: #C2386A;    
+    --rose-fonce-survol: #9E2753;
+    --rouge: #F05A7E;         
+    --rouge-texte: #B4234A;  
+
+    --police-titre: "Fredoka", system-ui, sans-serif;
+    --police-texte: "Nunito", system-ui, "Segoe UI", Arial, sans-serif;
+
+    --arrondi: 1.75rem;
+    --ombre: 0 0.375rem 0 var(--bordure); 
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--fond);
+    color: var(--texte);
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--rose-fonce);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--rose-fonce-survol);
+}
+
+h1, h2, h3 {
+    font-family: var(--police-titre);
+    font-weight: 600;
+    line-height: 1.1;
+    margin: 0 0 1rem;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+
+img {
+    max-width: 100%;
+}
+
+.conteneur {
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+}
+
+.texte-doux {
+    color: var(--texte-doux);
+}
+
+.entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 2px solid var(--bordure);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--texte);
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.9375rem;
+}
+
+.menu a {
+    color: var(--texte);
+}
+
+.pied {
+    border-top: 2px solid var(--bordure);
+    padding: 1.5rem 1.25rem;
+    color: var(--texte-doux);
+    font-size: 0.875rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.875rem 1.5rem;
+    border-radius: 999px;
+    border: 2px solid var(--bordure-forte);
+    background-color: transparent;
+    color: var(--texte);
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn:hover {
+    border-color: var(--texte-doux);
+    color: var(--texte);
+}
+
+.btn-principal {
+    background-color: var(--rose);
+    border-color: var(--rose);
+    color: var(--texte);
+    font-weight: 800;
+}
+
+.btn-principal:hover {
+    background-color: var(--rose-survol);
+    border-color: var(--rose-survol);
+    color: var(--texte);
+}
+
+/* Bouton de suppresion */
+.btn-danger {
+    border-color: var(--rouge);
+    color: var(--rouge-texte);
+}
+
+.btn-petit {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+}
+
+.btn-like {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.btn-like.actif {
+    border-color: var(--rouge);
+}
+
+.card {
+    background-color: var(--carte);
+    border: 2px solid var(--bordure);
+    border-radius: var(--arrondi);
+    box-shadow: var(--ombre);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+/* Grille de cartes de critiques (1 colonne sur téléphone) */
+.grille-critiques {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+/* Grille de films (colonnes sur téléphone) */
+.grille-films {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.film {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--texte);
+}
+
+.affiche {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 1.375rem;
+}
+
+.etoiles {
+    color: var(--rose-fonce);
+    letter-spacing: 0.125rem;
+}
+
+.note-moyenne {
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: 2.5rem;
+    color: var(--rose-fonce);
+    line-height: 1;
+}
+
+/* Étiquette de genre */
+.chip {
+    display: inline-block;
+    border: 2px solid var(--bordure-forte);
+    color: var(--texte);
+    padding: 0.375rem 0.875rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    background-color: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Genre sélectionné dans les filtres */
+.chip.actif {
+    background-color: var(--rose);
+    border-color: var(--rose);
+    color: var(--texte);
+    font-weight: 800;
+}
+
+/* Formulaires */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background-color: var(--fond);
+    border: 2px solid var(--bordure-forte);
+    color: var(--texte);
+    border-radius: 1.125rem;
+    padding: 0.875rem 1rem;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 3px solid var(--rose);
+    outline-offset: 1px;
+}
+
+.message {
+    padding: 0.875rem 1.125rem;
+    border-radius: 1.125rem;
+    margin-bottom: 1.25rem;
+}
+
+.message-erreur {
+    background-color: #FFE3EA;
+    color: #9E2753;
+}
+
+.message-succes {
+    background-color: #DDF5EA;
+    color: #1F6B4A;
+}
+
+/* Tableaux (tableau de bord et admin) */
+/* Le conteneur fait défiler le tableau sur téléphone (pas toute la page) */
+.tableau-conteneur {
+    overflow-x: auto;
+}
+
+.tableau {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--carte);
+    border: 2px solid var(--bordure);
+    border-radius: var(--arrondi);
+    box-shadow: var(--ombre);
+    overflow: hidden;
+}
+
+.tableau th,
+.tableau td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--bordure);
+    font-size: 0.9375rem;
+}
+
+.tableau thead th {
+    color: var(--texte-doux);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.0625rem;
+    text-transform: uppercase;
+}
+
+.tableau tbody tr:last-child th,
+.tableau tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Écrans moyens et grands */
+@media (min-width: 40em) {
+    h1 { font-size: 3rem; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.375rem; }
+
+    .conteneur {
+        padding: 3rem 5%;
+    }
+
+    .entete,
+    .pied {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .menu {
+        gap: 1.5rem;
+    }
+
+    /* Autant d'affiches que la place le permet */
+    .grille-films {
+        grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+        gap: 1.25rem;
+    }
+
+    /* Les critiques se mettent côte à côte */
+    .grille-critiques {
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    }
+}
