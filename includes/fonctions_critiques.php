@@ -76,7 +76,7 @@ function verifierCsrf(): void
 // $idFilm : filtrer sur un film ; $limite : nombre maximum (0 = toutes)
 function listerCritiques(PDO $pdo, ?int $idFilm = null, int $limite = 0, ?int $exclure = null): array
 {
-    $sql = "SELECT c.id_critique, c.titre, c.contenu, c.note, c.date_creation, c.id_film,
+    $sql = "SELECT c.id_critique, c.titre, c.contenu, c.note, c.date_creation, c.id_film, c.epinglee,
                    f.titre AS titre_film, u.pseudo,
                    (SELECT COUNT(*) FROM aimer a WHERE a.id_critique = c.id_critique) AS nb_likes,
                    (SELECT COUNT(*) FROM aimer a WHERE a.id_critique = c.id_critique AND a.id_utilisateur = ?) AS aime
@@ -93,7 +93,8 @@ function listerCritiques(PDO $pdo, ?int $idFilm = null, int $limite = 0, ?int $e
         $sql .= ' AND c.id_critique <> ?';
         $parametres[] = $exclure;
     }
-    $sql .= ' ORDER BY c.date_creation DESC, c.id_critique DESC';
+    // Les critiques épinglées d'abord (1 avant 0), puis les plus récentes
+    $sql .= ' ORDER BY c.epinglee DESC, c.date_creation DESC, c.id_critique DESC';
     if ($limite > 0) {
         $sql .= ' LIMIT ' . (int) $limite;
     }
@@ -107,7 +108,10 @@ function carteCritique(array $c, bool $avecFilm = true): void
 {
     $aime = (int) $c['aime'] > 0;
     ?>
-    <article class="card">
+    <article class="card<?= $c['epinglee'] ? ' card-epinglee' : '' ?>">
+        <?php if ($c['epinglee']) : ?>
+            <span class="badge-epingle">📌 Épinglée</span>
+        <?php endif; ?>
         <span class="texte-doux">
             <?= $avecFilm ? e($c['titre_film']) . ' · ' : '' ?>par <?= e($c['pseudo']) ?><?= $avecFilm ? '' : ' · ' . e(formatDate($c['date_creation'])) ?>
         </span>

@@ -47,6 +47,7 @@ CREATE TABLE critique (
     contenu TEXT NOT NULL,
     note TINYINT UNSIGNED NOT NULL,
     date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    epinglee TINYINT(1) NOT NULL DEFAULT 0, -- 1 = mise en avant par l'admin 
     id_utilisateur INT NOT NULL,
     id_film INT NOT NULL,
     CONSTRAINT chk_critique_note CHECK (note BETWEEN 1 AND 5),

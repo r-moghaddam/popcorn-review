@@ -124,3 +124,7 @@ INSERT INTO aimer (id_utilisateur, id_critique) VALUES
 (7, 1), (7, 10), (7, 14), (7, 17), (7, 18),
 (8, 4), (8, 5), (8, 9), (8, 15),
 (2, 13), (3, 3), (4, 18), (1, 9), (1, 17);
+
+
+-- Une critique épinglée par l'admin (exemple)
+UPDATE critique SET epinglee = 1 WHERE id_critique = 3;

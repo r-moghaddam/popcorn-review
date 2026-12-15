@@ -697,6 +697,27 @@ a.card {
     background-color: var(--rose-survol);
 }
 
+/* Critique épinglée par l'admin */
+.card-epinglee {
+    border-color: var(--rose-fonce);
+}
+
+.badge-epingle {
+    align-self: flex-start;
+    background-color: var(--rose);
+    color: var(--rose-fonce);
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+}
+
+/* Deux boutons côte à côte dans le tableau admin */
+.actions-ligne {
+    display: flex;
+    gap: 0.5rem;
+}
+
 /* Élément caché par le JavaScript (filtres) */
 .masque {
     display: none;
