@@ -55,10 +55,17 @@ require __DIR__ . '/includes/header.php';
             <input type="password" id="mot_de_passe" name="mot_de_passe" required>
         </div>
 
+        <div class="case-afficher">
+            <input type="checkbox" id="afficher-mdp">
+            <label for="afficher-mdp">Afficher le mot de passe</label>
+        </div>
+
         <button type="submit" class="btn btn-principal">Se connecter</button>
     </form>
 
     <p class="texte-doux">Pas encore de compte ? <a href="<?= BASE_URL ?>inscription.php">S'inscrire</a></p>
 </section>
+
+<script src="<?= BASE_URL ?>assets/js/mot-de-passe.js"></script>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
