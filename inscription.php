@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // 3. Tout est bon : on crée le compte, avec le mot de passe haché
+    // 3. On crée le compte, avec le mot de passe haché
     if (empty($erreurs)) {
         $hash = password_hash($motDePasse, PASSWORD_DEFAULT);
 
@@ -90,11 +90,18 @@ require __DIR__ . '/includes/header.php';
             <input type="password" id="confirmation" name="confirmation" minlength="8" required>
         </div>
 
+        <div class="case-afficher">
+            <input type="checkbox" id="afficher-mdp">
+            <label for="afficher-mdp">Afficher le mot de passe</label>
+        </div>
+
         <button type="submit" class="btn btn-principal">Créer mon compte</button>
     </form>
 
     <p class="texte-doux">Les nouveaux comptes ont le rôle utilisateur. Pour devenir critique, contactez l'administrateur.</p>
     <p class="texte-doux">Déjà un compte ? <a href="<?= BASE_URL ?>connexion.php">Se connecter</a></p>
 </section>
+
+<script src="<?= BASE_URL ?>assets/js/mot-de-passe.js"></script>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
