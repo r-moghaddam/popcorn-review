@@ -1,14 +1,12 @@
 <?php
-/* =====================================================================
-   includes/footer.php : fin de chaque page
-   ===================================================================== */
+// includes/footer.php : fin de chaque page
+//   require __DIR__ . '/includes/footer.php';
 ?>
-</main>
+    </main>
 
-<footer class="pied">
-    <span>Popcorn Review · Projet Web BTC1 – IPSSI</span>
-    <span>Affiches : TMDB, usage scolaire</span>
-</footer>
-
+    <footer class="pied">
+        <span>© <?= date('Y') ?> · <?= NOM_SITE ?> · Projet Web BTC1 – IPSSI</span>
+        <span>Affiches : TMDB, usage scolaire</span>
+    </footer>
 </body>
 </html>

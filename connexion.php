@@ -1,50 +1,64 @@
-
 <?php
-session_start();
+// connexion.php : se connecter
+require_once __DIR__ . '/includes/init.php';
 
-require_once __DIR__ . '/config/database.php';
-
-$message = '';
+$erreur = '';
+$email = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $motDePasse = $_POST['mot_de_passe'] ?? '';
 
-    $requete = $pdo->prepare(
-        "SELECT * FROM utilisateur WHERE email = ?"
-    );
+    // On cherche le compte qui a cet email
+    $requete = $pdo->prepare('SELECT id_utilisateur, pseudo, mot_de_passe, role FROM utilisateur WHERE email = ?');
     $requete->execute([$email]);
+    $compte = $requete->fetch();
 
-    $utilisateur = $requete->fetch(PDO::FETCH_ASSOC);
-
-    if ($utilisateur && password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
+    if ($compte !== false && password_verify($motDePasse, $compte['mot_de_passe'])) {
+        // Nouvel identifiant de session à chaque connexion
         session_regenerate_id(true);
 
         $_SESSION['utilisateur'] = [
-            'id_utilisateur' => $utilisateur['id_utilisateur'],
-            'pseudo' => $utilisateur['pseudo'],
-            'email' => $utilisateur['email'],
-            'role' => $utilisateur['role']
+            'id' => $compte['id_utilisateur'],
+            'pseudo' => $compte['pseudo'],
+            'role' => $compte['role'],
         ];
 
-        header('Location: index.php');
-        exit;
-    } else {
-        $message = "Email ou mot de passe incorrect.";
+        ajouterFlash('succes', 'Bienvenue, ' . $compte['pseudo'] . ' !');
+        rediriger('index.php');
     }
+
+    // Un seul message, qui ne dit pas laquelle des deux informations est fausse
+    $erreur = 'Email ou mot de passe incorrect.';
 }
+
+$titre = 'Connexion';
+$pageActive = 'connexion';
+require __DIR__ . '/includes/header.php';
 ?>
 
-<h1>Connexion</h1>
+<section class="formulaire card">
+    <h1>Se connecter</h1>
 
-<p><?= htmlspecialchars($message) ?></p>
+    <?php if ($erreur !== ''): ?>
+        <p class="message message-erreur"><?= e($erreur) ?></p>
+    <?php endif; ?>
 
-<form method="POST">
-    <label>Email :</label>
-    <input type="email" name="email" required>
+    <form method="post" action="">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="<?= e($email) ?>" required>
+        </div>
 
-    <label>Mot de passe :</label>
-    <input type="password" name="mot_de_passe" required>
+        <div class="form-group">
+            <label for="mot_de_passe">Mot de passe</label>
+            <input type="password" id="mot_de_passe" name="mot_de_passe" required>
+        </div>
 
-    <button type="submit">Se connecter</button>
-</form>
+        <button type="submit" class="btn btn-principal">Se connecter</button>
+    </form>
+
+    <p class="texte-doux">Pas encore de compte ? <a href="<?= BASE_URL ?>inscription.php">S'inscrire</a></p>
+</section>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>
