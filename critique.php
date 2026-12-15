@@ -20,7 +20,8 @@ $autres = listerCritiques($pdo, (int) $c['id_film'], 3, (int) $c['id_critique'])
 
 $aime = (int) $c['aime'] > 0;
 $titre = $c['titre'];
-include __DIR__ . '/includes/header.php';
+$pageActive = 'accueil';
+require __DIR__ . '/includes/header.php';
 ?>
 <a href="<?= e(adresse('film.php?id=' . (int) $c['id_film'])) ?>" class="lien-retour">← <?= e($c['titre_film']) ?></a>
 
@@ -79,4 +80,4 @@ include __DIR__ . '/includes/header.php';
 </div>
 
 <script src="<?= e(adresse('assets/js/likes.js')) ?>"></script>
-<?php include __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/includes/footer.php'; ?>

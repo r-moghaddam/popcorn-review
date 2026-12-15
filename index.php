@@ -16,7 +16,8 @@ $films = $pdo->query("SELECT f.id_film, f.titre, f.affiche,
 $critiques = listerCritiques($pdo, null, 6);
 
 $titre = 'Accueil';
-include __DIR__ . '/includes/header.php';
+$pageActive = 'accueil';
+require __DIR__ . '/includes/header.php';
 ?>
 <section class="section">
     <h1>Les critiques ciné qui donnent envie d'aller en salle</h1>
@@ -62,4 +63,4 @@ include __DIR__ . '/includes/header.php';
 
 <script src="<?= e(adresse('assets/js/filtres.js')) ?>"></script>
 <script src="<?= e(adresse('assets/js/likes.js')) ?>"></script>
-<?php include __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/includes/footer.php'; ?>

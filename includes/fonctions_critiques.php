@@ -1,73 +1,31 @@
 <?php
 /* =====================================================================
-   includes/fonctions_critiques.php : fonctions partagées (membre 3)
-   Dépend de includes/init.php (équipe) qui fournit $pdo et BASE_URL.
+   includes/fonctions_critiques.php : fonctions des pages critiques et films (membre 3)
+   Inclut includes/init.php, qui fournit $pdo, BASE_URL et les fonctions du cours.
    ===================================================================== */
 require_once __DIR__ . '/init.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-// Affichage sécurisé (protection XSS)
-function e($texte): string
-{
-    return htmlspecialchars((string) $texte, ENT_QUOTES, 'UTF-8');
-}
+// e(), rediriger(), utilisateurConnecte(), aLeRole() et exigerRole()
+// viennent de includes/fonctions.php et includes/auth.php (inclus par init.php).
 
 // Adresse d'une page du site, valable depuis n'importe quel dossier
 function adresse(string $chemin): string
 {
-    $base = defined('BASE_URL') ? BASE_URL : '/popcorn-review/';
-    return $base . ltrim($chemin, '/');
+    return BASE_URL . ltrim($chemin, '/');
 }
 
-// Infos de l'utilisateur connecté : on accepte les deux façons de stocker la session
-function infosConnecte(): ?array
-{
-    $u = function_exists('utilisateurConnecte') ? utilisateurConnecte() : null;
-    if (!is_array($u)) {
-        $u = $_SESSION['utilisateur'] ?? null;
-    }
-    if (is_array($u)) {
-        $id = (int) ($u['id'] ?? $u['id_utilisateur'] ?? 0);
-        if ($id > 0) {
-            return ['id' => $id, 'pseudo' => $u['pseudo'] ?? '', 'role' => (int) ($u['role'] ?? 0)];
-        }
-    }
-    if (isset($_SESSION['id_utilisateur'])) {
-        return [
-            'id' => (int) $_SESSION['id_utilisateur'],
-            'pseudo' => $_SESSION['pseudo'] ?? '',
-            'role' => (int) ($_SESSION['role'] ?? 0),
-        ];
-    }
-    return null;
-}
-
+// L'id de l'utilisateur connecté, ou null
 function idConnecte(): ?int
 {
-    $u = infosConnecte();
-    return $u ? $u['id'] : null;
+    $u = utilisateurConnecte();
+    return $u !== null ? (int) $u['id'] : null;
 }
 
+// Le rôle de l'utilisateur connecté (0 si personne n'est connecté)
 function roleConnecte(): int
 {
-    $u = infosConnecte();
-    return $u ? $u['role'] : 0;
-}
-
-// Bloque la page : connecté obligatoire, rôle critique (2) ou administrateur (3)
-function exigerCritique(): void
-{
-    if (idConnecte() === null) {
-        header('Location: ' . adresse('connexion.php'));
-        exit;
-    }
-    if (roleConnecte() < 2) {
-        http_response_code(403);
-        exit('Accès réservé aux critiques.');
-    }
+    $u = utilisateurConnecte();
+    return $u !== null ? (int) $u['role'] : 0;
 }
 
 // Note sur 5 en étoiles : ★★★★☆

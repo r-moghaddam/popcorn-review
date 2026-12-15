@@ -4,7 +4,7 @@
    Les likes liés sont supprimés automatiquement (ON DELETE CASCADE sur aimer).
    ===================================================================== */
 require_once __DIR__ . '/../includes/fonctions_critiques.php';
-exigerCritique();
+exigerRole([2, 3]);
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ' . adresse('critique/tableau-de-bord.php'));

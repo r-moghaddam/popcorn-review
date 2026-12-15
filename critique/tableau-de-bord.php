@@ -3,9 +3,9 @@
    critique/tableau-de-bord.php : tableau de bord du critique
    ===================================================================== */
 require_once __DIR__ . '/../includes/fonctions_critiques.php';
-exigerCritique();
+exigerRole([2, 3]);
 
-$moi = infosConnecte();
+$moi = utilisateurConnecte();
 
 $requete = $pdo->prepare("SELECT c.id_critique, c.titre, c.note, c.date_creation, f.titre AS titre_film,
                                  (SELECT COUNT(*) FROM aimer a WHERE a.id_critique = c.id_critique) AS nb_likes
@@ -22,7 +22,8 @@ $totalLikes = array_sum(array_column($critiques, 'nb_likes'));
 $moyenne = $total ? array_sum(array_column($critiques, 'note')) / $total : 0;
 
 $titre = 'Mon tableau de bord';
-include __DIR__ . '/../includes/header.php';
+$pageActive = 'tableau-de-bord';
+require __DIR__ . '/../includes/header.php';
 ?>
 <div class="titre-ligne">
     <div>
@@ -86,4 +87,4 @@ include __DIR__ . '/../includes/header.php';
     </div>
     <?php endif; ?>
 </section>
-<?php include __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

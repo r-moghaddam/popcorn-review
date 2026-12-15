@@ -29,7 +29,8 @@ $genres = $requete->fetchAll(PDO::FETCH_COLUMN);
 $critiques = listerCritiques($pdo, $idFilm);
 
 $titre = $film['titre'];
-include __DIR__ . '/includes/header.php';
+$pageActive = 'films';
+require __DIR__ . '/includes/header.php';
 ?>
 <a href="<?= e(adresse('index.php#films')) ?>" class="lien-retour">← Retour aux films</a>
 
@@ -71,4 +72,4 @@ include __DIR__ . '/includes/header.php';
 </section>
 
 <script src="<?= e(adresse('assets/js/likes.js')) ?>"></script>
-<?php include __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/includes/footer.php'; ?>

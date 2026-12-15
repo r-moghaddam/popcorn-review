@@ -3,7 +3,7 @@
    critique/ecrire.php : écrire une critique, ou modifier la sienne (?id=...)
    ===================================================================== */
 require_once __DIR__ . '/../includes/fonctions_critiques.php';
-exigerCritique();
+exigerRole([2, 3]);
 
 $idUtilisateur = idConnecte();
 $idCritique = (int) ($_GET['id'] ?? $_POST['id_critique'] ?? 0);
@@ -66,7 +66,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $films = $pdo->query('SELECT id_film, titre FROM film ORDER BY titre')->fetchAll(PDO::FETCH_ASSOC);
 
 $titre = $modification ? 'Modifier une critique' : 'Écrire une critique';
-include __DIR__ . '/../includes/header.php';
+$pageActive = 'tableau-de-bord';
+require __DIR__ . '/../includes/header.php';
 ?>
 <a href="<?= e(adresse('critique/tableau-de-bord.php')) ?>" class="lien-retour">← Mon tableau de bord</a>
 
@@ -118,4 +119,4 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </form>
 </section>
-<?php include __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
