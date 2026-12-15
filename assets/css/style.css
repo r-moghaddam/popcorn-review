@@ -78,9 +78,14 @@ img {
 /* Rangée de filtres (genres) */
 .filtres {
     display: flex;
-    flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.filtres .chip {
+    flex-shrink: 0;
 }
 
 /* Lien « ← Retour » en haut d'une page */
@@ -699,4 +704,20 @@ a.card {
 }
 html {
     scroll-behavior: smooth;
+}
+
+/* Les films apparaissent en douceur quand on change de filtre */
+.film {
+    animation: apparition 0.4s ease;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
