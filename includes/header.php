@@ -23,7 +23,7 @@
         </a>
 
         <nav class="menu">
-            <a href="<?= BASE_URL ?>" class="<?= $pageActive === 'accueil' ? 'actif' : '' ?>">Critiques</a>
+            <a href="<?= BASE_URL ?>index.php#critiques" class="<?= $pageActive === 'accueil' ? 'actif' : '' ?>">Critiques</a>
             <a href="<?= BASE_URL ?>films.php" class="<?= $pageActive === 'films' ? 'actif' : '' ?>">Films</a>
 
             <?php if (aLeRole([2, 3])): ?>

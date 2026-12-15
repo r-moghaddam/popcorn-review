@@ -697,3 +697,6 @@ a.card {
         animation: none;
     }
 }
+html {
+    scroll-behavior: smooth;
+}
