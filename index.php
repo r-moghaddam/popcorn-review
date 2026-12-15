@@ -53,7 +53,7 @@ require __DIR__ . '/includes/header.php';
     <p id="aucun-film" class="texte-doux masque">Aucun film dans ce genre pour le moment.</p>
 </section>
 
-<section class="section">
+<section class="section" id="critiques">
     <h2>Dernières critiques</h2>
     <?php if (!$critiques) : ?><p class="texte-doux">Aucune critique pour le moment.</p><?php endif; ?>
     <div class="grille-critiques">
