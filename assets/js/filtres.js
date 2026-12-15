@@ -18,7 +18,7 @@ boutons.forEach((bouton) => {
             b.classList.remove("actif");
         });
         bouton.classList.add("actif");
-
+        
         // On montre ou on cache chaque film
         let nombreVisibles = 0;
 
