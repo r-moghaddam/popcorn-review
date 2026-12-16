@@ -32,13 +32,21 @@ if ($idCritique === false) {
     exit;
 }
 
-// La critique doit exister
-$requete = $pdo->prepare('SELECT COUNT(*) FROM critique WHERE id_critique = ?');
+// La critique doit exister : on récupère aussi son auteur
+$requete = $pdo->prepare('SELECT id_utilisateur FROM critique WHERE id_critique = ?');
 $requete->execute([$idCritique]);
+$idAuteur = $requete->fetchColumn();
 
-if ($requete->fetchColumn() == 0) {
+if ($idAuteur === false) {
     http_response_code(404);
     echo json_encode(['erreur' => 'Cette critique n\'existe pas']);
+    exit;
+}
+
+// On ne peut pas aimer sa propre critique
+if ((int) $idAuteur === (int) $utilisateur['id']) {
+    http_response_code(403);
+    echo json_encode(['erreur' => 'Vous ne pouvez pas aimer votre propre critique.']);
     exit;
 }
 

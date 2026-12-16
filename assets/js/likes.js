@@ -24,7 +24,11 @@ boutonsLike.forEach((bouton) => {
                 return reponse.json();
             })
             .then((resultat) => {
-                if (resultat === null || resultat.erreur) {
+                if (resultat === null) {
+                    return;
+                }
+                if (resultat.erreur) {
+                    alert(resultat.erreur);
                     return;
                 }
 
