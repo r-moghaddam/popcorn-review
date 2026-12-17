@@ -29,7 +29,9 @@ Les utilisateurs consultent et likent les critiques, les critiques publient leur
    1. `sql/creation.sql` : crée la base `popcorn_review` et ses tables
    2. `sql/donnees.sql` : ajoute les données de test
 
-3. **Ouvrir le site** : http://localhost/popcorn-review
+3. **Créer le fichier de configuration** : copier `includes/config.example.php` en `includes/config.php`, puis y mettre ses identifiants MySQL (par défaut sur WAMP : `root`, sans mot de passe).
+
+4. **Ouvrir le site** : http://localhost/popcorn-review
 
 ---
 
@@ -51,7 +53,7 @@ Mot de passe pour tous les comptes : **`Popcorn123!`**
 |---|---|---|
 | Utilisateur | 1 | Voir et lire les critiques, s'inscrire, se connecter, liker |
 | Critique | 2 | Tout ce que fait l'utilisateur, plus écrire, modifier et supprimer ses critiques, et voir son tableau de bord |
-| Administrateur | 3 | Tout ce que fait le critique, plus gérer les films, les critiques, les utilisateurs et les genres |
+| Administrateur | 3 | Tout ce que fait le critique, plus gérer les films, les critiques, les utilisateurs et les genres, et épingler des critiques |
 
 ---
 
@@ -76,8 +78,7 @@ Le MCD est dans `docs/mcd.png`.
 
 ```
 popcorn-review/
-├── config/        connexion à la base (PDO)
-├── includes/      header, footer, vérification des rôles
+├── includes/      config, connexion PDO, header, footer, fonctions, rôles
 ├── assets/
 │   ├── css/       style.css
 │   ├── js/        filtres et likes

@@ -8,7 +8,7 @@ Clé primaire <u>soulignée</u>, clé étrangère précédée d'un **#**.
 
 **CATEGORIE** (<u>id_categorie</u>, nom)
 
-**CRITIQUE** (<u>id_critique</u>, titre, contenu, note, date_creation, #id_utilisateur, #id_film)
+**CRITIQUE** (id_critique, titre, contenu, note, date_creation, epinglee, #id_utilisateur, #id_film)
 
 **AIMER** (<u>#id_utilisateur</u>, <u>#id_critique</u>)
 
